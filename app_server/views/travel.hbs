@@ -20,12 +20,12 @@
 
                                 {{#each trips}}
                                 <li>
-                                    <a href="/travel">
+                                    <a href="/api/trips/{{code}}">
                                         <img src="/images/{{image}}" alt="{{name}}">
                                     </a>
 
                                     <h2>
-                                        <a href="/travel">{{name}}</a>
+                                        <a href="/api/trips/{{code}}">{{name}}</a>
                                     </h2>
 
                                     <p>{{description}}</p>

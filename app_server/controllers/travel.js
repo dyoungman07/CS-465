@@ -1,17 +1,44 @@
-const fs = require('fs');
-const path = require('path');
+const travel = async (req, res) => {
+    const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-const travel = (req, res) => {
-    const tripsPath = path.join(__dirname, '../../data/trips.json');
+    const options = {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json'
+        }
+    };
 
-    const trips = JSON.parse(
-        fs.readFileSync(tripsPath, 'utf8')
-    );
+    try {
+        const response = await fetch(tripsEndpoint, options);
 
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+        if (!response.ok) {
+            return res.status(response.status).send(
+                'Unable to retrieve trips'
+            );
+        }
+
+        const trips = await response.json();
+
+        if (!Array.isArray(trips)) {
+            return res.status(500).send(
+                'Invalid trip data received'
+            );
+        }
+
+        if (trips.length === 0) {
+            return res.status(404).send(
+                'No trips found'
+            );
+        }
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: trips
+        });
+
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 };
 
 module.exports = {
