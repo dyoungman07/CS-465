@@ -38,8 +38,16 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
 
-// Serve static files
+// Serve the customer website and the Angular admin application.
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/admin', express.static(path.join(__dirname, 'public', 'admin')));
+
+// Send Angular's main page when an admin page is refreshed.
+app.get('/admin/*', function(req, res, next) {
+    res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html'), function(err) {
+        if (err) next();
+    });
+});
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {

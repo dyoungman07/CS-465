@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-
 const tripsController = require('../controllers/trips');
 
-// GET all trips
+// Trip API routes.
 router.get('/trips', tripsController.tripsList);
-
-// GET one trip using its trip code
 router.get('/trips/:tripCode', tripsController.tripsFindByCode);
+router.post('/trips', tripsController.tripsAdd);
+router.put('/trips/:tripCode', tripsController.tripsUpdate);
+router.delete('/trips/:tripCode', tripsController.tripsDelete);
 
 module.exports = router;

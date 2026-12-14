@@ -1,0 +1,51 @@
+<h1 class="fw-bold mb-1">Add a Trip</h1>
+<p class="text-secondary mb-4">Enter the details for the new trip.</p>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <form #tripForm="ngForm" (ngSubmit)="submit()">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="code" class="form-label">Trip Code</label>
+          <input id="code" name="code" class="form-control" [(ngModel)]="trip.code" required>
+        </div>
+        <div class="col-md-8">
+          <label for="name" class="form-label">Trip Name</label>
+          <input id="name" name="name" class="form-control" [(ngModel)]="trip.name" required>
+        </div>
+        <div class="col-md-4">
+          <label for="length" class="form-label">Length</label>
+          <input id="length" name="length" class="form-control" [(ngModel)]="trip.length" required>
+        </div>
+        <div class="col-md-4">
+          <label for="start" class="form-label">Start Date</label>
+          <input id="start" name="start" type="date" class="form-control" [(ngModel)]="trip.start" required>
+        </div>
+        <div class="col-md-4">
+          <label for="perPerson" class="form-label">Price per Person</label>
+          <input id="perPerson" name="perPerson" class="form-control" [(ngModel)]="trip.perPerson" required>
+        </div>
+        <div class="col-md-6">
+          <label for="resort" class="form-label">Resort</label>
+          <input id="resort" name="resort" class="form-control" [(ngModel)]="trip.resort" required>
+        </div>
+        <div class="col-md-6">
+          <label for="image" class="form-label">Image File Name</label>
+          <input id="image" name="image" class="form-control" [(ngModel)]="trip.image" required>
+          <small class="text-secondary">Use an image file from the public/images folder.</small>
+        </div>
+        <div class="col-12">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" name="description" rows="4" class="form-control" [(ngModel)]="trip.description" required></textarea>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="tripForm.invalid">Save Trip</button>
+        <a routerLink="/trips" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
