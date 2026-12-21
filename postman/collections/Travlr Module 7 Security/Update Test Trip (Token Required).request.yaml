@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/trips/{{tripCode}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "name": "Updated Module 7 Test Trip",
+      "length": "4 days",
+      "start": "2027-06-01",
+      "resort": "Updated Test Resort",
+      "perPerson": "$550",
+      "image": "suite.jpg",
+      "description": "This trip was updated with an authenticated request."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Trip can be updated after login', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 6000

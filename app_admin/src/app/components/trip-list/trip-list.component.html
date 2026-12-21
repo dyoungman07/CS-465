@@ -3,7 +3,7 @@
     <h1 class="fw-bold mb-1">Manage Trips</h1>
     <p class="text-secondary mb-0">View and update the trips in the database.</p>
   </div>
-  <a routerLink="/trips/new" class="btn btn-primary">Add a Trip</a>
+  <a *ngIf="isLoggedIn()" routerLink="/trips/new" class="btn btn-primary">Add a Trip</a>
 </div>
 
 <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>

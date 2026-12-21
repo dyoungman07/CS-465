@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/trips"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "code": "{{tripCode}}",
+      "name": "Module 7 Test Trip",
+      "length": "3 days",
+      "start": "2027-06-01",
+      "resort": "Test Resort",
+      "perPerson": "$500",
+      "image": "suite.jpg",
+      "description": "Test trip created from the Module 7 Postman collection."
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('tripCode', 'M7TEST' + Date.now().toString().slice(-8));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Trip can be created after login', function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 5000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/trips"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "NOAUTH",
+      "name": "Unauthenticated Test",
+      "length": "3 days",
+      "start": "2027-06-01",
+      "resort": "Test Resort",
+      "perPerson": "$500",
+      "image": "suite.jpg",
+      "description": "This request should be blocked."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Trip creation is blocked without a token', function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 4000

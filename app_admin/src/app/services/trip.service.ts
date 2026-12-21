@@ -2,12 +2,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Trip } from '../models/trip';
+import { AuthResponse } from '../models/auth-response';
 
 @Injectable({ providedIn: 'root' })
 export class TripService {
-  private tripsUrl = '/api/trips';
+  private apiUrl = '/api';
+  private tripsUrl = `${this.apiUrl}/trips`;
 
   constructor(private http: HttpClient) {}
+
+  // Log in to the admin application.
+  login(email: string, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email, password });
+  }
 
   // GET all trips.
   getTrips(): Observable<Trip[]> {

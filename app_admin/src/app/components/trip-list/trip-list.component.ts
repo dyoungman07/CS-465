@@ -3,6 +3,7 @@ import { NgFor, NgIf } from '@angular/common';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { Trip } from '../../models/trip';
 import { TripService } from '../../services/trip.service';
+import { AuthenticationService } from '../../services/authentication.service';
 import { TripCardComponent } from '../trip-card/trip-card.component';
 
 @Component({
@@ -20,7 +21,8 @@ export class TripListComponent implements OnInit {
   constructor(
     private tripService: TripService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private authenticationService: AuthenticationService
   ) {}
 
   ngOnInit(): void {
@@ -34,6 +36,10 @@ export class TripListComponent implements OnInit {
     });
 
     this.loadTrips();
+  }
+
+  isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   loadTrips(): void {

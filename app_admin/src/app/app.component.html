@@ -1,10 +1,14 @@
 <nav class="navbar navbar-expand navbar-dark admin-navbar">
   <div class="container">
     <a class="navbar-brand fw-bold" routerLink="/trips">Travlr Getaways</a>
-    <div class="navbar-nav ms-auto">
+    <div class="navbar-nav ms-auto align-items-center">
       <a class="nav-link" routerLink="/trips">Manage Trips</a>
-      <a class="nav-link" routerLink="/trips/new">Add Trip</a>
-      <a class="nav-link" href="http://localhost:3000/travel" target="_blank">Customer Website</a>
+      <a *ngIf="isLoggedIn()" class="nav-link" routerLink="/trips/new">Add Trip</a>
+      <a class="nav-link" href="http://localhost:3000/travel" target="_blank" rel="noopener">Customer Website</a>
+      <a *ngIf="!isLoggedIn()" class="nav-link" routerLink="/login">Log In</a>
+      <button *ngIf="isLoggedIn()" type="button" class="btn btn-sm btn-outline-light ms-2" (click)="logout()">
+        Log Out
+      </button>
     </div>
   </div>
 </nav>

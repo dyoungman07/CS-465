@@ -1,0 +1,9 @@
+$kind: collection
+description: Tests user registration, login, and protected trip updates for the CS-465 Module Seven assignment.
+variables:
+  baseUrl: http://localhost:3000/api
+  email: module7.admin@example.com
+  password: Password123!
+  name: Module 7 Test Admin
+  token: ""
+  tripCode: ""

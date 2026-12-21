@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{name}}",
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('User can be registered or already exists', function () {
+          pm.expect([201, 409]).to.include(pm.response.code);
+      });
+      if (pm.response.code === 201) {
+          const response = pm.response.json();
+          pm.collectionVariables.set('token', response.token);
+      }
+    language: text/javascript
+order: 1000
